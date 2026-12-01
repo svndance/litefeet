@@ -1,0 +1,1286 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Litefeet: apuntes de la clase 1 | SVN</title>
+<meta name="description" content="Apuntes de Litefeet: historia del baile, pasos, cómo se cuenta una frase (Rev Up, Tone Wop, Lock In), autoevaluación y plan de práctica.">
+<meta name="theme-color" content="#F6F7F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A221F" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Litefeet: apuntes de la clase 1">
+<meta property="og:description" content="Historia, pasos y cómo se cuenta una frase de Litefeet, con contador de tiempos para practicar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Atkinson+Hyperlegible+Mono:wght@400;700&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* =========================================================
+   TOKENS
+   Claro = cuaderno cuadriculado · Oscuro = pizarrón
+   Cada paso tiene su color y se usa igual en toda la página:
+   Rev Up = azul birome · Tone Wop = verde · Lock In = rojo · Libre = gris
+   ========================================================= */
+:root{
+  --paper:#F6F7F3; --sheet:#FFFFFF; --grid:#E4E9EF;
+  --ink:#151A2E; --ink2:#3B4258; --muted:#646B84; --line:#D6DCE5;
+  --rev:#2546C8;  --rev-soft:#E2E8FB;
+  --wop:#0E7A5F;  --wop-soft:#DCF0E8;
+  --lock:#C9302A; --lock-soft:#FBE2DF;
+  --free:#7D8499; --free-soft:#ECEEF3;
+  --on-solid:#FFFFFF;
+  --marker:#F7EE45;          /* resaltador amarillo */
+  --doubt:#FFC6E2;           /* resaltador rosa: a confirmar */
+  --focus:#2546C8;
+  --display:"Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --text:"Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"Atkinson Hyperlegible Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --r:6px;
+  --measure:40rem;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#1A221F; --sheet:#212B27; --grid:rgba(236,240,232,.05);
+    --ink:#EDF0E9; --ink2:#C6CEC5; --muted:#9AA69C; --line:#36433D;
+    --rev:#A3B5FF;  --rev-soft:#28324C;
+    --wop:#63D6A8;  --wop-soft:#1E3A31;
+    --lock:#FF8174; --lock-soft:#47261F;
+    --free:#A2ABA5; --free-soft:#2C3631;
+    --on-solid:#10160F;
+    --marker:rgba(242,230,90,.34);
+    --doubt:rgba(255,128,192,.30);
+    --focus:#A3B5FF;
+  }
+}
+
+/* =========================================================
+   BASE
+   ========================================================= */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{
+  margin:0; color:var(--ink); font-family:var(--text);
+  font-size:clamp(16.5px, .95rem + .2vw, 18px); line-height:1.62;
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:24px 24px;
+  text-rendering:optimizeLegibility;
+}
+img,svg{max-width:100%;height:auto}
+a{color:var(--rev);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:3px}
+p{margin:0 0 1em;text-wrap:pretty}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
+h2{font-size:clamp(34px, 7vw, 52px);font-stretch:72%;font-weight:850;line-height:.98;letter-spacing:-.005em}
+h3{font-size:22px;font-stretch:88%;font-weight:750;line-height:1.15}
+ul,ol{margin:0;padding:0}
+button{font:inherit;color:inherit}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:var(--r);z-index:50}
+.skip:focus{left:8px}
+
+/* resaltadores (lo que se marca al estudiar) */
+.hl{background:linear-gradient(transparent 52%, var(--marker) 52%, var(--marker) 92%, transparent 92%);padding:0 .1em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.doubt{background:var(--doubt);border-radius:3px;padding:.05em .3em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ref{font-size:.68em;font-weight:700;vertical-align:.5em;line-height:0;margin-left:.08em;text-decoration:none;font-family:var(--mono)}
+.ref::before{content:"["}.ref::after{content:"]"}
+.added{color:var(--ink2)}
+.step-rev{color:var(--rev)} .step-wop{color:var(--wop)} .step-lock{color:var(--lock)}
+
+/* =========================================================
+   LAYOUT
+   ========================================================= */
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.top__in{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1180px;margin:0 auto;padding:0 16px;height:56px}
+.brand{font-family:var(--display);font-weight:800;font-stretch:80%;font-size:19px;text-decoration:none;color:var(--ink)}
+.brand span{color:var(--muted);font-weight:500}
+.toc-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);cursor:pointer;font-weight:700;font-size:15px}
+.toc-btn svg{width:16px;height:16px}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.layout{display:block}
+.toc{display:none}
+.toc.is-open{display:block;position:fixed;top:56px;left:0;right:0;z-index:19;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 16px 16px;box-shadow:0 18px 30px -24px rgba(0,0,0,.35)}
+.toc ol{list-style:none}
+.toc a{display:flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;font-weight:600;border-bottom:1px solid var(--line)}
+.toc li:last-child a{border-bottom:0}
+.toc a[aria-current="true"]{color:var(--rev)}
+main{min-width:0}
+
+@media (min-width: 1000px){
+  .toc-btn{display:none}
+  .layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:56px;align-items:start}
+  .toc,.toc.is-open{display:block;position:sticky;top:88px;padding:0;border:0;box-shadow:none;background:none}
+  .toc a{min-height:38px;border:0;font-size:15px;color:var(--muted);padding-left:14px;position:relative}
+  .toc a::before{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--line)}
+  .toc a[aria-current="true"]{color:var(--ink)}
+  .toc a[aria-current="true"]::before{background:var(--rev)}
+  .toc__title{font-family:var(--display);font-weight:800;font-stretch:80%;font-size:17px;margin:0 0 6px}
+}
+.toc__title{display:none}
+@media (min-width: 1000px){.toc__title{display:block}}
+
+.sec{padding:72px 0 8px;scroll-margin-top:64px}
+.sec > h2{margin-bottom:20px}
+.prose{max-width:var(--measure)}
+.lead{font-size:1.12em;color:var(--ink2);max-width:var(--measure)}
+
+/* =========================================================
+   HERO: LITEFEET = 8 letras = 8 tiempos
+   ========================================================= */
+.hero{padding:28px 0 8px}
+.word{display:grid;grid-template-columns:repeat(8,1fr);border:1.5px solid var(--ink);border-radius:var(--r);overflow:hidden;background:var(--sheet);max-width:900px;user-select:none}
+.word__cell{position:relative;display:flex;flex-direction:column;align-items:center;border-left:1px solid var(--line);padding:6px 0 0;transition:background-color .06s linear,color .06s linear}
+.word__cell:first-child{border-left:0}
+.word__n{align-self:flex-start;margin-left:7px;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--muted);line-height:1;font-variant-numeric:tabular-nums}
+.word__l{font-family:var(--display);font-weight:900;font-stretch:62%;font-size:min(17vw,150px);line-height:.95;padding:.02em 0 .08em;color:var(--ink)}
+.word__cell.is-pre{background:var(--free-soft)}
+.word__cell.is-on .word__n,.word__cell.is-on .word__l{color:var(--on-solid)}
+.word__cell.is-on[data-t="revup"]{background:var(--rev)}
+.word__cell.is-on[data-t="tw"]{background:var(--wop)}
+.word__cell.is-on[data-t="libre"]{background:var(--free)}
+.word__cell.is-on[data-t="lock"]{background:var(--lock)}
+.word__cell.is-on[data-t="empty"]{background:var(--free)}
+@media (prefers-reduced-motion: reduce){.word__cell{transition:none}}
+
+.hero__lede{font-size:clamp(20px, 3.6vw, 28px);line-height:1.3;max-width:34ch;margin:22px 0 18px;font-weight:400;text-wrap:balance}
+.hero__play{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-bottom:28px}
+.now{font-size:15.5px;color:var(--ink2);min-height:1.5em;margin:0;font-variant-numeric:tabular-nums}
+.now b{color:var(--ink)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);font-weight:700;font-size:16px;cursor:pointer;transition:transform .16s ease}
+.btn:active{transform:scale(.97)}
+.btn svg{width:15px;height:15px;flex:none}
+.btn--ghost{background:var(--sheet);color:var(--ink);border-color:var(--line)}
+.btn--ghost:hover{border-color:var(--ink)}
+.btn--sm{min-height:44px;padding:0 14px;font-size:15px}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+@media (prefers-reduced-motion: reduce){.btn{transition:none}.btn:active{transform:none}}
+
+.how{border-top:1.5px solid var(--ink);padding-top:16px;max-width:var(--measure)}
+.how h3{font-size:18px;margin-bottom:10px}
+.how ul{list-style:none;display:grid;gap:8px}
+.how li{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:baseline;font-size:15.5px;color:var(--ink2)}
+.how__key{font-size:14px;color:var(--ink)}
+
+/* ideas clave */
+.keys{list-style:none;display:grid;gap:14px;max-width:var(--measure)}
+.keys li{position:relative;padding-left:26px}
+.keys li::before{content:"";position:absolute;left:2px;top:.55em;width:12px;height:12px;background:var(--marker);border:1.5px solid var(--ink);transform:rotate(45deg)}
+
+/* =========================================================
+   HISTORIA: línea de tiempo
+   ========================================================= */
+.timeline{list-style:none;position:relative;max-width:var(--measure)}
+.timeline::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:var(--ink)}
+.tl{position:relative;padding:0 0 34px 36px}
+.tl:last-child{padding-bottom:0}
+.tl::before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:2.5px solid var(--ink)}
+.tl--now::before{background:var(--ink)}
+.tl__when{font-family:var(--display);font-weight:850;font-stretch:70%;font-size:30px;line-height:1;display:block;margin-bottom:4px}
+.tl h3{margin-bottom:8px}
+.tl p{margin-bottom:.7em}
+.tl p:last-child{margin-bottom:0}
+
+.aside{margin:36px 0 0;max-width:var(--measure);background:var(--sheet);border:1.5px solid var(--ink);border-radius:var(--r);padding:20px 20px 6px}
+.aside h3{margin-bottom:10px}
+
+.names{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px;list-style:none}
+.names li{border:1px solid var(--line);background:var(--sheet);border-radius:999px;padding:4px 12px;font-size:15px}
+.names li.doubt{border-color:transparent}
+
+/* =========================================================
+   PASOS
+   ========================================================= */
+.group{margin-top:40px}
+.group > h3{font-size:26px;font-stretch:75%;font-weight:850;margin-bottom:4px}
+.group > p{color:var(--ink2);max-width:var(--measure)}
+.steps{list-style:none;display:grid;gap:0;max-width:52rem}
+.step{display:grid;grid-template-columns:1fr;gap:10px;padding:22px 0;border-top:1px solid var(--line)}
+.step:first-child{border-top:1.5px solid var(--ink)}
+.step__head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.step__name{font-family:var(--display);font-weight:850;font-stretch:72%;font-size:32px;line-height:1}
+.step__facts{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14.5px;color:var(--ink2)}
+.step__facts span{display:inline-flex;align-items:center;gap:6px}
+.step__facts svg{width:18px;height:18px}
+.step__body p{margin-bottom:.6em;max-width:var(--measure)}
+.step__practice{font-size:15.5px;color:var(--ink2)}
+.step__practice strong{color:var(--ink)}
+@media (min-width: 720px){
+  .step{grid-template-columns:230px 1fr;gap:24px}
+  .step__head{flex-direction:column;gap:10px}
+}
+
+/* mini-conteo dentro de cada paso */
+.mini{display:grid;grid-template-columns:repeat(8,22px);gap:3px}
+.mini span{height:22px;border-radius:3px;background:var(--sheet);border:1px solid var(--line);font-family:var(--mono);font-size:11px;line-height:20px;text-align:center;color:var(--muted)}
+.mini .f-rev{background:var(--rev);border-color:var(--rev);color:var(--on-solid)}
+.mini .f-wop{background:var(--wop);border-color:var(--wop);color:var(--on-solid)}
+.mini .f-lock{background:var(--lock);border-color:var(--lock);color:var(--on-solid)}
+.mini--lock{grid-template-columns:repeat(3,22px) 10px 22px}
+.mini--lock i{font-style:normal;text-align:center;color:var(--muted);font-family:var(--mono);font-size:12px;line-height:22px}
+
+/* árbol de pasos */
+.tree{margin-top:40px;max-width:440px}
+.tree h3{margin-bottom:6px}
+.tree p{color:var(--ink2);font-size:15.5px}
+.tree svg{display:block;width:100%;margin-top:8px}
+.tree text{font-family:var(--display);font-stretch:80%}
+.t-node rect{fill:var(--sheet);stroke:var(--ink);stroke-width:1.5}
+.t-node text{fill:var(--ink);font-size:15px;font-weight:750}
+.t-node--rev rect{fill:var(--rev);stroke:var(--rev)} .t-node--rev text{fill:var(--on-solid)}
+.t-node--wop rect{fill:var(--wop);stroke:var(--wop)} .t-node--wop text{fill:var(--on-solid)}
+.t-edge{stroke:var(--ink);stroke-width:1.5;fill:none}
+.t-edge--doubt{stroke-dasharray:4 4}
+.t-note{fill:var(--muted);font-size:12px;font-family:var(--text)!important}
+
+/* =========================================================
+   LA FRASE (constructor)
+   ========================================================= */
+.rules{list-style:none;display:grid;gap:10px;max-width:var(--measure);margin:0 0 28px}
+.rules li{display:grid;grid-template-columns:14px 1fr;gap:12px;align-items:baseline}
+.rules li::before{content:"";width:14px;height:14px;border-radius:3px;background:var(--c, var(--ink));transform:translateY(2px)}
+.rules .r-rev{--c:var(--rev)} .rules .r-wop{--c:var(--wop)} .rules .r-free{--c:var(--free)} .rules .r-lock{--c:var(--lock)}
+
+.sheet{background:var(--sheet);border:1.5px solid var(--ink);border-radius:var(--r);padding:18px 14px 18px;max-width:52rem}
+@media (min-width: 600px){.sheet{padding:22px 22px 22px}}
+.sheet__title{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;margin-bottom:16px}
+.sheet__title h3{font-size:24px;font-stretch:75%;font-weight:850}
+.used{font-family:var(--mono);font-size:14px;color:var(--ink2);font-variant-numeric:tabular-nums}
+
+.eight{margin-bottom:14px}
+.eight__label{font-size:13.5px;color:var(--muted);margin-bottom:4px;display:block}
+.eight__grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:auto 40px;gap:3px}
+.cnt{grid-row:1;font-family:var(--mono);font-size:13px;font-weight:700;text-align:center;color:var(--muted);border-radius:3px;padding:2px 0;font-variant-numeric:tabular-nums}
+.cnt.is-now{background:var(--ink);color:var(--paper)}
+.seg{grid-row:2;display:flex;align-items:center;justify-content:center;border-radius:4px;font-size:13.5px;font-weight:700;line-height:1.1;padding:0 4px;text-align:center;overflow:hidden;white-space:nowrap}
+.seg--revup{background:var(--rev);color:var(--on-solid)}
+.seg--tw{background:var(--wop);color:var(--on-solid)}
+.seg--libre{background:var(--free-soft);color:var(--ink);border:1px solid var(--line);font-weight:600;font-size:12px}
+.seg--empty{border:1.5px dashed var(--line);background:transparent}
+.seg--lock{background:var(--lock);color:var(--on-solid)}
+.seg--err{background:repeating-linear-gradient(-45deg, var(--lock-soft) 0 6px, var(--sheet) 6px 12px);color:var(--lock);border:2px solid var(--lock)}
+.seg.is-now{outline:3px solid var(--ink);outline-offset:1px}
+.lockrow{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:auto 40px;gap:3px}
+.lockrow .seg--lock{grid-column:1 / span 1}
+.lockrow__txt{grid-row:2;grid-column:2 / -1;display:flex;align-items:center;padding-left:8px;font-size:14.5px;color:var(--ink2)}
+
+.status{margin:16px 0 0;padding:12px 14px;border-radius:var(--r);background:var(--free-soft);font-size:15.5px;min-height:48px}
+.status.is-ok{background:var(--wop-soft)}
+.status.is-err{background:var(--lock-soft)}
+.status p{margin:0}
+.status p + p{margin-top:6px}
+
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.tools .btn{width:100%;padding:0 10px}
+.tools__sep{display:none}
+@media (min-width:600px){.tools{display:flex;flex-wrap:wrap}.tools .btn{width:auto;padding:0 14px}.tools__sep{display:block;flex-basis:100%;height:0}}
+.chip-add{border-color:transparent}
+.chip-add[data-add="tw"]{background:var(--wop);color:var(--on-solid)}
+.chip-add[data-add="libre"]{background:var(--free-soft);color:var(--ink);border-color:var(--line)}
+
+.transport{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.tempo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.tempo label{font-size:14.5px;color:var(--ink2)}
+.tempo input[type=range]{width:140px;accent-color:var(--ink)}
+.tempo output{font-family:var(--mono);font-size:14px;min-width:64px;font-variant-numeric:tabular-nums}
+.preset{min-height:44px;min-width:52px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);font-family:var(--mono);font-size:14px;cursor:pointer;padding:0 10px}
+.preset[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.loop{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer}
+.loop input{width:20px;height:20px;accent-color:var(--ink)}
+.fineprint{font-size:14px;color:var(--muted);margin-top:14px;margin-bottom:0}
+
+/* =========================================================
+   AUTOEVALUACIÓN (una pregunta por vez)
+   ========================================================= */
+.quiz{max-width:40rem;background:var(--sheet);border:1.5px solid var(--ink);border-radius:var(--r);padding:18px 16px 18px}
+@media (min-width:600px){.quiz{padding:22px}}
+.quiz__top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:16px}
+.quiz__num{font-size:14.5px;color:var(--muted)}
+.qdots{display:flex;gap:4px;list-style:none}
+.qdots li{width:14px;height:14px;border-radius:3px;border:1px solid var(--line);background:var(--paper)}
+.qdots li.is-cur{border:2px solid var(--ink)}
+.qdots li.is-ok{background:var(--wop);border-color:var(--wop)}
+.qdots li.is-no{background:var(--lock);border-color:var(--lock)}
+.quiz fieldset{border:0;margin:0;padding:0;min-width:0}
+.quiz legend{float:left;width:100%;padding:0;margin:0 0 14px;font-weight:700;font-size:19px;line-height:1.35}
+.opts{display:grid;gap:8px;clear:both}
+.opt{display:flex;align-items:center;text-align:left;min-height:50px;padding:10px 14px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--paper);cursor:pointer;font-size:16.5px;line-height:1.35}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt[disabled]{cursor:default}
+.opt.is-right{border-color:var(--wop);background:var(--wop-soft);font-weight:700}
+.opt.is-wrong{border-color:var(--lock);background:var(--lock-soft);text-decoration:line-through;text-decoration-thickness:1.5px}
+.why{margin:14px 0 0;font-size:16px;color:var(--ink2)}
+.why strong{color:var(--ink)}
+.quiz__next{margin-top:16px}
+.quiz__end h3{font-size:30px;font-stretch:72%;font-weight:850;margin-bottom:8px}
+.quiz__end ul{list-style:none;display:grid;gap:10px;margin:14px 0 18px}
+.quiz__end li{font-size:15.5px;color:var(--ink2);padding-left:22px;position:relative}
+.quiz__end li::before{content:"";position:absolute;left:0;top:.4em;width:12px;height:12px;border-radius:3px;background:var(--lock)}
+.quiz__end li strong{color:var(--ink);display:block}
+
+/* =========================================================
+   PRÁCTICA
+   ========================================================= */
+.drills{list-style:none;display:grid;gap:0;max-width:46rem;counter-reset:d}
+.drill{counter-increment:d;border-top:1px solid var(--line)}
+.drill:first-child{border-top:1.5px solid var(--ink)}
+.drill label{display:grid;grid-template-columns:28px 1fr;gap:14px;padding:16px 0;cursor:pointer}
+.drill input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--wop)}
+.drill__t{font-weight:700;display:block;margin-bottom:2px}
+.drill__t::before{content:"Paso " counter(d) ": ";color:var(--muted);font-weight:400}
+.drill__d{color:var(--ink2);font-size:15.5px}
+.drill input:checked + span .drill__t{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--muted)}
+.progress{display:flex;align-items:center;gap:12px;margin:0 0 18px;max-width:46rem}
+.progress__bar{flex:1;height:10px;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--sheet)}
+.progress__bar i{display:block;height:100%;width:0;background:var(--wop);transition:width .3s ease}
+.progress__txt{font-family:var(--mono);font-size:14px;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion: reduce){.progress__bar i{transition:none}}
+
+.reviews{margin-top:32px;max-width:46rem}
+.reviews h3{margin-bottom:8px}
+.reviews ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.reviews li label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);cursor:pointer;font-size:15px}
+.reviews input{width:18px;height:18px;accent-color:var(--wop)}
+
+/* =========================================================
+   DUDAS Y FUENTES
+   ========================================================= */
+.doubts{list-style:none;display:grid;gap:16px;max-width:var(--measure)}
+.doubts li{padding-left:20px;position:relative}
+.doubts li::before{content:"?";position:absolute;left:0;top:0;font-family:var(--display);font-weight:900;font-stretch:70%;color:var(--lock)}
+.doubts q{quotes:"“" "”";background:var(--doubt);padding:0 .25em;border-radius:3px}
+
+.sources{max-width:var(--measure);padding-left:1.6em;display:grid;gap:8px;font-size:15.5px}
+.sources li{padding-left:4px}
+.sources li::marker{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.sources span{color:var(--muted)}
+.watch{list-style:none;display:grid;gap:8px;margin-top:12px;max-width:var(--measure)}
+.watch a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+
+footer{margin-top:80px;border-top:1.5px solid var(--ink);padding:22px 0 48px;font-size:14.5px;color:var(--muted)}
+footer p{max-width:var(--measure)}
+
+@media print{
+  body{background:#fff}
+  .top,.toc,.transport,.tools,.hero__play,.score .btn{display:none!important}
+  .sec{padding-top:28px;break-inside:avoid-page}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Ir al contenido</a>
+
+<header class="top">
+  <div class="top__in">
+    <a class="brand" href="#inicio">SVN <span>apuntes</span></a>
+    <button class="toc-btn" id="tocBtn" aria-expanded="false" aria-controls="toc">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      Índice
+    </button>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc" id="toc" aria-label="Índice">
+    <p class="toc__title">En esta clase</p>
+    <ol>
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#historia">Historia</a></li>
+      <li><a href="#pasos">Pasos</a></li>
+      <li><a href="#frase">Cómo se cuenta</a></li>
+      <li><a href="#evaluacion">Autoevaluación</a></li>
+      <li><a href="#practica">Plan de práctica</a></li>
+      <li><a href="#dudas">Dudas para la clase 2</a></li>
+      <li><a href="#fuentes">Fuentes</a></li>
+    </ol>
+  </nav>
+
+<main id="contenido">
+
+<!-- ======================= INICIO ======================= -->
+<section class="hero" id="inicio" aria-labelledby="t-inicio">
+  <h1 id="t-inicio" class="word" aria-label="Litefeet">
+    <span class="word__cell" aria-hidden="true"><span class="word__n">1</span><span class="word__l">L</span></span>
+    <span class="word__cell" aria-hidden="true"><span class="word__n">2</span><span class="word__l">I</span></span>
+    <span class="word__cell" aria-hidden="true"><span class="word__n">3</span><span class="word__l">T</span></span>
+    <span class="word__cell" aria-hidden="true"><span class="word__n">4</span><span class="word__l">E</span></span>
+    <span class="word__cell" aria-hidden="true"><span class="word__n">5</span><span class="word__l">F</span></span>
+    <span class="word__cell" aria-hidden="true"><span class="word__n">6</span><span class="word__l">E</span></span>
+    <span class="word__cell" aria-hidden="true"><span class="word__n">7</span><span class="word__l">E</span></span>
+    <span class="word__cell" aria-hidden="true"><span class="word__n">8</span><span class="word__l">T</span></span>
+  </h1>
+
+  <p class="hero__lede">Un baile de Harlem que se cuenta en frases: arrancás con el Rev Up, armás tus combos y cerrás con el Lock In.</p>
+
+  <div class="hero__play">
+    <button class="btn" id="heroPlay" type="button" aria-pressed="false">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path class="ico-play" d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+      <span>Escuchar una frase</span>
+    </button>
+    <p class="now" id="heroNow" aria-hidden="true">Ocho letras, ocho tiempos. Tocá y seguí la cuenta.</p>
+  </div>
+
+  <div class="how">
+    <h3>Cómo leer estos apuntes</h3>
+    <ul>
+      <li><span class="how__key">Sin marca</span><span>Lo dijo el profe en la clase 1, por Meet.</span></li>
+      <li><span class="how__key">Texto gris<a class="ref" href="#fuentes" aria-label="ejemplo de referencia">1</a></span><span>Lo agregué para ampliar. El número lleva a la fuente.</span></li>
+      <li><span class="how__key"><span class="doubt">Rosa</span></span><span>Lo anoté pero hay que confirmarlo con el profe.</span></li>
+    </ul>
+  </div>
+
+  <div style="margin-top:44px">
+    <h2 style="font-size:clamp(28px,5.4vw,38px);margin-bottom:16px">Lo que te tiene que quedar</h2>
+    <ul class="keys">
+      <li>Toda frase arranca con un <span class="hl">Rev Up de 4 tiempos, del 1 al 4</span>, y cierra con un <span class="hl">Lock In</span>. En el medio, combos.</li>
+      <li>El <span class="hl">Tone Wop dura 2 tiempos</span>: entra en un tiempo impar y sale en uno par.</li>
+      <li>Primero fue el baile y después la música. Sin música, el ritmo lo marcaba el aplauso.</li>
+      <li>Antes era un baile social; ahora es viral.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================= HISTORIA ======================= -->
+<section class="sec" id="historia" aria-labelledby="t-historia">
+  <h2 id="t-historia">De dónde viene</h2>
+  <p class="lead">Cinco momentos para ordenar la historia. Si te acordás de estos cinco, te acordás del resto.</p>
+
+  <ol class="timeline">
+    <li class="tl">
+      <span class="tl__when">80 y 90</span>
+      <h3>Harlem y su baile</h3>
+      <p>Harlem, años 80 y 90.</p>
+      <p class="added">El baile del barrio era el Harlem Shake. Lo creó Al B., un vecino que lo bailaba en los cortes de un torneo de básquet en Rucker Park.<a class="ref" href="#f7">7</a> Del Harlem Shake sale después el Chicken Noodle Soup.<a class="ref" href="#f7">7</a></p>
+    </li>
+    <li class="tl">
+      <span class="tl__when">2003–2004</span>
+      <h3>Get Lite: volverse loco, cebarse</h3>
+      <p>Así se llamaba al principio. Lo presentaba un host, <span class="hl">AG, «The Voice of Harlem»</span> (la voz de Harlem), que animaba los entretiempos de básquet: agarraba a los grupos y les pedía que bailaran.</p>
+      <p>Era un baile social con tres pasos: <span class="hl">Tone Wop, Chicken Noodle Soup y Aunt Jackie</span> (la tía Jackie).</p>
+      <p class="added">AG era el animador de los torneos de básquet callejero de Harlem.<a class="ref" href="#f8">8</a> El nombre Get Lite salió de un verso de su tema «No Music», que invitaba a bailar con los pies livianos.<a class="ref" href="#f2">2</a></p>
+    </li>
+    <li class="tl">
+      <span class="tl__when">2006</span>
+      <h3>Chicken Noodle Soup llega a la radio</h3>
+      <p class="added">El tema de Webstar y Young B, con AG en la voz, se volvió viral en YouTube y llegó al puesto 45 del Billboard Hot 100.<a class="ref" href="#f6">6</a> Antes, Webstar ya había hecho un tema sobre otro baile del barrio: el Tone Wop.<a class="ref" href="#f11">11</a></p>
+    </li>
+    <li class="tl">
+      <span class="tl__when">2013–2014</span>
+      <h3>Pasa a llamarse Litefeet</h3>
+      <p>Unos diez años después cambia el nombre y se suman dos pasos que <span class="hl">le dan orden y estructura</span> a lo que ya se bailaba: el <strong class="step-rev">Rev Up</strong> al principio y el <strong class="step-lock">Lock In</strong> al final.</p>
+      <p>Desde ahí el juego pasa por en qué momento usás cada paso. En el freestyle podés hacer lo que quieras, pero manejando los tiempos. Aparecen danzas y pasos nuevos, y variantes como el False Lock In.</p>
+      <p class="added">Las fuentes ubican el resurgimiento hacia 2011, con una generación nueva que subió el tempo de la música,<a class="ref" href="#f2">2</a> y en 2013 la prensa ya hablaba de «Litefeet».<a class="ref" href="#f9">9</a> El Lock In nació con la escena de batallas.<a class="ref" href="#f4">4</a></p>
+    </li>
+    <li class="tl tl--now">
+      <span class="tl__when">Hoy</span>
+      <h3>De lo social a lo viral</h3>
+      <p>Antes era más social; ahora es más viral.</p>
+      <p class="added">Se baila en batallas, en redes y en los vagones del subte de Nueva York, en las rutinas que se anuncian con «showtime».<a class="ref" href="#f10">10</a></p>
+    </li>
+  </ol>
+
+  <div class="aside">
+    <h3>Primero el baile, después la música</h3>
+    <p>Bailaban y después se hacía la música: al revés de lo habitual. Sin música, <span class="hl">el ritmo era el aplauso</span>.</p>
+    <p class="added">Los productores del barrio hacían temas simples, casi solo batería, para acompañar bailes que ya existían, como el Tone Wop o el Bad One.<a class="ref" href="#f2">2</a> Y la base de palmas viene de lejos: en las fiestas de barrio de los 70, cuando el disco saltaba, la gente llenaba el silencio con palmas.<a class="ref" href="#f2">2</a></p>
+    <p><span class="doubt">En tus apuntes dice «No music con el aplauso era su ritmo». ¿Era el nombre del tema de AG o «sin música»?</span></p>
+  </div>
+
+  <div class="aside">
+    <h3>Nombres que dio el profe</h3>
+    <p>Crews y eventos para buscar. Los rosas no los pude verificar: confirmá cómo se escriben.</p>
+    <ul class="names">
+      <li>Team Rocket<a class="ref" href="#f2">2</a></li>
+      <li class="doubt">Team Diamond</li>
+      <li class="doubt">Litefest</li>
+      <li class="doubt">Superstars</li>
+      <li class="doubt">S.4k2ss</li>
+    </ul>
+    <p class="added">Otros crews que nombran las fuentes: W.A.F.F.L.E. y Breakfast Club.<a class="ref" href="#f2">2</a> Uno de los referentes del estilo es Chrybaby Cozie.<a class="ref" href="#f5">5</a></p>
+  </div>
+</section>
+
+<!-- ======================= PASOS ======================= -->
+<section class="sec" id="pasos" aria-labelledby="t-pasos">
+  <h2 id="t-pasos">Los pasos</h2>
+  <p class="lead">Separados según para qué sirven. Los colores son los mismos en toda la página: azul para el Rev Up, verde para el Tone Wop y rojo para el Lock In.</p>
+
+  <div class="group">
+    <h3>Los que ordenan la frase</h3>
+    <p>Llegaron con el nombre Litefeet. Marcan dónde empieza y dónde termina lo tuyo.</p>
+    <ol class="steps">
+      <li class="step">
+        <div class="step__head">
+          <span class="step__name step-rev">Rev Up</span>
+          <div class="mini" aria-label="Ocupa los tiempos 1 a 4"><span class="f-rev">1</span><span class="f-rev">2</span><span class="f-rev">3</span><span class="f-rev">4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+          <div class="step__facts">
+            <span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v12M4.5 10.5 9 15l4.5-4.5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Va hacia atrás</span>
+            <span>4 tiempos</span>
+          </div>
+        </div>
+        <div class="step__body">
+          <p>Con esto se arranca. <span class="hl">Dura siempre 4 tiempos, no importa cuántas pisadas hagas</span>: empieza en el 1 y termina en el 4. Surge del Tone Wop: el Tone Wop dura 2, el Rev Up dura 4.</p>
+          <p class="added">Le avisa al resto que tu presentación empezó.<a class="ref" href="#f3">3</a> Según Chrybaby Cozie, nace del Tone Wop y del Chicken Noodle Soup.<a class="ref" href="#f5">5</a></p>
+          <p class="step__practice"><strong>Para practicar:</strong> hacelo con 2, 3 y 4 pisadas. Si siempre terminás en el 4, lo tenés.</p>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step__head">
+          <span class="step__name step-lock">Lock In</span>
+          <div class="mini mini--lock" aria-label="Entra en el 1 después de los dos ochos"><span>6</span><span>7</span><span>8</span><i>|</i><span class="f-lock">1</span></div>
+          <div class="step__facts"><span>Cierra la frase</span></div>
+        </div>
+        <div class="step__body">
+          <p>Es el cierre. Después del Rev Up te quedan <span class="hl">4 tiempos del primer ocho y los 8 del segundo: 12 tiempos</span> para armar combos hasta llegar al Lock In.</p>
+          <p class="added">Es una apertura y cierre explosivo de piernas y brazos que termina en un pisotón, y le dice a todos que tu freestyle terminó.<a class="ref" href="#f3">3</a> Suele caer en el último tiempo de la frase o en el 1 de la siguiente.<a class="ref" href="#f5">5</a></p>
+          <p><span class="doubt">¿Cuánto dura y en qué tiempo exacto cae?</span></p>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step__head">
+          <span class="step__name">False Lock In</span>
+          <div class="step__facts"><span>Variante del Lock In</span></div>
+        </div>
+        <div class="step__body">
+          <p>Apareció cuando se empezó a jugar con la estructura. <span class="doubt">Por el nombre, sería amagar el cierre y seguir bailando. A confirmar.</span></p>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="group">
+    <h3>Las danzas sociales del Get Lite</h3>
+    <p>Cada una es un baile en sí mismo, con su propia historia.</p>
+    <ol class="steps">
+      <li class="step">
+        <div class="step__head">
+          <span class="step__name step-wop">Tone Wop</span>
+          <div class="mini" aria-label="Dos tiempos: entra en impar y sale en par"><span class="f-wop">1</span><span class="f-wop">2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+          <div class="step__facts">
+            <span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10.5 4.5 15 9l-4.5 4.5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Va al costado</span>
+            <span>2 tiempos</span>
+          </div>
+        </div>
+        <div class="step__body">
+          <p>También es una danza. Dura 2 tiempos y respeta una regla: <span class="hl">empieza en un tiempo impar y termina en uno par</span> (1‑2, 3‑4, 5‑6, 7‑8).</p>
+          <p class="added">A veces lo escriben «Toe Whop», pero es un error.<a class="ref" href="#f1">1</a></p>
+          <p class="step__practice"><strong>Para practicar:</strong> ocho Tone Wops seguidos con el contador. Si alguno te cae en par, frená y volvé a entrar en el impar.</p>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step__head"><span class="step__name">Chicken Noodle Soup</span></div>
+        <div class="step__body">
+          <p>Uno de los tres pasos sociales del Get Lite.</p>
+          <p class="added">Viene del Harlem Shake<a class="ref" href="#f7">7</a> y le dio nombre al tema de 2006.<a class="ref" href="#f6">6</a></p>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step__head"><span class="step__name">Aunt Jackie</span></div>
+        <div class="step__body">
+          <p>La tía Jackie. El tercer paso social del Get Lite.</p>
+          <p class="added">Figura entre los bailes que se incorporaron al Litefeet.<a class="ref" href="#f1">1</a></p>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step__head"><span class="step__name">John O Clap</span></div>
+        <div class="step__body">
+          <p>Otra danza que nombró el profe.</p>
+          <p class="added">Aparece con ese nombre en una crónica sobre batallas de Litefeet en Nueva York.<a class="ref" href="#f3">3</a></p>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="group">
+    <h3>Otros que aparecieron</h3>
+    <ol class="steps">
+      <li class="step">
+        <div class="step__head"><span class="step__name">Bad One</span></div>
+        <div class="step__body">
+          <p>En tus apuntes: «el Tone Wop lo veo con el Rev Up, el Rev Up con el Bad One». Y en competencia y en freestyle es todo lo mismo.</p>
+          <p class="added">Chrybaby Cozie lo pone entre los cinco fundamentos: Chicken Noodle Soup, Tone Wop, Rev Up, Bad One y Lock In.<a class="ref" href="#f12">12</a></p>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step__head"><span class="step__name">Harlem Shake</span></div>
+        <div class="step__body">
+          <p class="added">El baile de Harlem anterior al Get Lite: movimientos cortados de brazos y hombros. Ojo: no tiene nada que ver con el video viral de 2013 que usó ese nombre.<a class="ref" href="#f7">7</a></p>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="tree">
+    <h3>De dónde sale cada paso</h3>
+    <p>Las flechas llenas están confirmadas por una fuente. La punteada es tu apunte y falta confirmarla.</p>
+    <svg viewBox="0 0 360 300" role="img" aria-labelledby="treeT treeD">
+      <title id="treeT">Árbol de pasos del Litefeet</title>
+      <desc id="treeD">El Harlem Shake da origen al Chicken Noodle Soup. El Tone Wop y el Chicken Noodle Soup dan origen al Rev Up. Según el apunte de clase, del Rev Up sale el Bad One.</desc>
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="currentColor" style="fill:var(--ink)"/></marker>
+      </defs>
+      <g class="t-node"><rect x="196" y="10" width="150" height="40" rx="5"/><text x="271" y="36" text-anchor="middle">Harlem Shake</text></g>
+      <g class="t-node t-node--wop"><rect x="14" y="94" width="130" height="40" rx="5"/><text x="79" y="120" text-anchor="middle">Tone Wop</text></g>
+      <g class="t-node"><rect x="186" y="94" width="170" height="40" rx="5"/><text x="271" y="120" text-anchor="middle">Chicken Noodle Soup</text></g>
+      <g class="t-node t-node--rev"><rect x="110" y="178" width="140" height="40" rx="5"/><text x="180" y="204" text-anchor="middle">Rev Up</text></g>
+      <g class="t-node"><rect x="110" y="254" width="140" height="40" rx="5"/><text x="180" y="280" text-anchor="middle">Bad One</text></g>
+      <path class="t-edge" d="M271 50 V90" marker-end="url(#ah)"/>
+      <path class="t-edge" d="M79 134 C79 160 150 158 160 174" marker-end="url(#ah)"/>
+      <path class="t-edge" d="M271 134 C271 160 210 158 200 174" marker-end="url(#ah)"/>
+      <path class="t-edge t-edge--doubt" d="M180 218 V250" marker-end="url(#ah)"/>
+      <text class="t-note" x="192" y="240">tu apunte</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ======================= LA FRASE ======================= -->
+<section class="sec" id="frase" aria-labelledby="t-frase">
+  <h2 id="t-frase">Cómo se cuenta una frase</h2>
+  <p class="lead">La frase son dos ochos: 16 tiempos. El Rev Up ocupa del 1 al 4. Lo que queda es tuyo hasta que entra el Lock In.</p>
+
+  <ul class="rules">
+    <li class="r-rev"><span><strong>Rev Up:</strong> empieza en el 1 y termina en el 4. Siempre 4 tiempos.</span></li>
+    <li class="r-wop"><span><strong>Tone Wop:</strong> 2 tiempos. Entra en impar, sale en par.</span></li>
+    <li class="r-free"><span><strong>Combos:</strong> lo que quieras en los 12 tiempos que quedan, respetando los tiempos de cada paso. En el contador, el paso libre ocupa 1 tiempo.</span></li>
+    <li class="r-lock"><span><strong>Lock In:</strong> cierra. Acá lo marcamos en el 1 que sigue a los dos ochos. <span class="doubt">Confirmar si va ahí o en el 8.</span></span></li>
+  </ul>
+
+  <div class="sheet" id="builder">
+    <div class="sheet__title">
+      <h3>Armá tu frase</h3>
+      <span class="used" id="used">4 de 16 tiempos</span>
+    </div>
+
+    <div class="eight">
+      <span class="eight__label">Primer ocho</span>
+      <div class="eight__grid" data-row="0"></div>
+    </div>
+    <div class="eight">
+      <span class="eight__label">Segundo ocho</span>
+      <div class="eight__grid" data-row="1"></div>
+    </div>
+    <div class="eight">
+      <span class="eight__label">Y entra el cierre</span>
+      <div class="lockrow">
+        <span class="cnt" style="grid-column:1" data-abs="17">1</span>
+        <span class="seg seg--lock" data-abs="17" aria-hidden="true"></span>
+        <span class="lockrow__txt"><strong class="step-lock">Lock In</strong>&nbsp;cierra la frase</span>
+      </div>
+    </div>
+
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+
+    <div class="tools">
+      <button class="btn btn--sm chip-add" data-add="tw" type="button">Sumar Tone Wop</button>
+      <button class="btn btn--sm chip-add" data-add="libre" type="button">Sumar paso libre</button>
+      <button class="btn btn--sm btn--ghost" id="undo" type="button">Deshacer</button>
+      <button class="btn btn--sm btn--ghost" id="clear" type="button">Vaciar</button>
+      <span class="tools__sep" aria-hidden="true"></span>
+      <button class="btn btn--sm btn--ghost" data-preset="clase" type="button">Cargar el ejemplo</button>
+      <button class="btn btn--sm btn--ghost" data-preset="error" type="button">Ver un error típico</button>
+    </div>
+
+    <div class="transport">
+      <button class="btn" id="builderPlay" type="button" aria-pressed="false">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+        <span>Escuchar la frase</span>
+      </button>
+      <label class="loop"><input type="checkbox" id="loop"> Repetir</label>
+      <div class="tempo" role="group" aria-label="Velocidad">
+        <label for="bpm">Velocidad</label>
+        <button class="preset" type="button" data-bpm="80" aria-pressed="false">80</button>
+        <button class="preset" type="button" data-bpm="95" aria-pressed="true">95</button>
+        <button class="preset" type="button" data-bpm="107" aria-pressed="false">107</button>
+        <input type="range" id="bpm" min="60" max="120" step="1" value="95">
+        <output id="bpmOut" for="bpm">95 BPM</output>
+      </div>
+    </div>
+    <p class="fineprint">Antes de arrancar suena la cuenta «5, 6, 7, 8». La música Litefeet anda entre 100 y 110 BPM:<a class="ref" href="#f1">1</a> aprendé a 80 y subí de a poco. Si en el iPhone no suena, sacá el modo silencio.</p>
+  </div>
+</section>
+
+<!-- ======================= AUTOEVALUACIÓN ======================= -->
+<section class="sec" id="evaluacion" aria-labelledby="t-eval">
+  <h2 id="t-eval">Probá lo que sabés</h2>
+  <p class="lead">Releer no alcanza: lo que más fija es intentar acordarte. Contestá sin mirar arriba y leé la explicación aunque aciertes.</p>
+  <div class="quiz" id="quiz"></div>
+</section>
+
+<!-- ======================= PRÁCTICA ======================= -->
+<section class="sec" id="practica" aria-labelledby="t-prac">
+  <h2 id="t-prac">Plan de práctica</h2>
+  <p class="lead">En orden: no pases al siguiente hasta que el anterior te salga sin pensar. Usá el contador de arriba. Lo que marques queda guardado en este teléfono.</p>
+
+  <div class="progress"><div class="progress__bar"><i id="progBar"></i></div><span class="progress__txt" id="progTxt">0 de 7</span></div>
+  <ol class="drills" id="drills">
+    <li class="drill"><label><input type="checkbox" data-k="d1"><span><span class="drill__t">Contar sin bailar</span><span class="drill__d">Contador a 80. Aplaudí en cada tiempo durante cuatro ochos y marcá fuerte el 1.</span></span></label></li>
+    <li class="drill"><label><input type="checkbox" data-k="d2"><span><span class="drill__t">Tone Wop solo</span><span class="drill__d">Ocho Tone Wops seguidos, siempre entrando en impar. Primero hacia un lado, después hacia el otro.</span></span></label></li>
+    <li class="drill"><label><input type="checkbox" data-k="d3"><span><span class="drill__t">Rev Up aislado</span><span class="drill__d">Rev Up del 1 al 4 y quieto del 5 al 8. Ocho veces, cambiando la cantidad de pisadas: siempre termina en el 4.</span></span></label></li>
+    <li class="drill"><label><input type="checkbox" data-k="d4"><span><span class="drill__t">Rev Up y Tone Wops</span><span class="drill__d">Cargá el ejemplo en el contador: Rev Up y seis Tone Wops hasta completar los 16 tiempos.</span></span></label></li>
+    <li class="drill"><label><input type="checkbox" data-k="d5"><span><span class="drill__t">Frase completa</span><span class="drill__d">Con Lock In al final. Primero a 80, después a 95, después a 107.</span></span></label></li>
+    <li class="drill"><label><input type="checkbox" data-k="d6"><span><span class="drill__t">Grabate</span><span class="drill__d">30 segundos de video. Revisá: ¿el Rev Up termina en el 4? ¿los Tone Wops entran en impar? ¿el Lock In cae donde tiene que caer?</span></span></label></li>
+    <li class="drill"><label><input type="checkbox" data-k="d7"><span><span class="drill__t">Jugá con la estructura</span><span class="drill__d">Armá tu propia frase en el contador, con pasos libres en el medio, y bailala en freestyle respetando los tiempos.</span></span></label></li>
+  </ol>
+
+  <div class="reviews">
+    <h3>Cuándo repasar</h3>
+    <p>Volver a la autoevaluación espaciado en el tiempo fija mucho más que repasar todo junto el día antes. Estas fechas se calculan desde la primera vez que abriste los apuntes.</p>
+    <ul id="reviews"></ul>
+  </div>
+</section>
+
+<!-- ======================= DUDAS ======================= -->
+<section class="sec" id="dudas" aria-labelledby="t-dudas">
+  <h2 id="t-dudas">Dudas para la clase 2</h2>
+  <p class="lead">Cosas que anoté a medias o que no cierran del todo. Llevalas anotadas: preguntar es la forma más rápida de corregir un apunte.</p>
+  <ul class="doubts">
+    <li><strong>¿Dónde cae el Lock In?</strong> Tus apuntes dicen que después del Rev Up «te quedan 4 tiempos y 8 tiempos para el Lock In»: eso lo deja en el 1 siguiente. Algunas escuelas lo marcan en el último tiempo de la frase.<a class="ref" href="#f5">5</a></li>
+    <li><strong>¿Cuánto duran el Lock In y el False Lock In?</strong> No quedó anotado.</li>
+    <li><strong>¿El Rev Up siempre es de 4?</strong> En la clase: 4 tiempos fijos. Hay cursos que enseñan además un Rev Up de 16 tiempos como variante.<a class="ref" href="#f13">13</a></li>
+    <li><strong>¿Qué quiso decir con</strong> <q>el Tone Wop lo veo con el Rev Up, el Rev Up con el Bad One</q>? ¿Que cada paso sale del anterior?</li>
+    <li><strong>¿A qué se refería con</strong> <q>Harlem aplica lo mismo, pero en el Harlem sí sirvió de bailar</q>? ¿Hablaba del Harlem Shake?</li>
+    <li><strong>¿Qué era</strong> <q>Luciano, Lu-lu-ciano, Lu-ciano</q>? ¿Un ejercicio de ritmo con las sílabas del nombre?</li>
+    <li><strong>¿Qué diferencia hace entre «danza» y «paso»?</strong> Anotaste que el Tone Wop y el John O Clap «son una danza».</li>
+    <li><strong>Nombres:</strong> cómo se escriben Superstars, S.4k2ss, Team Diamond y Litefest, y qué es cada uno.</li>
+  </ul>
+</section>
+
+<!-- ======================= FUENTES ======================= -->
+<section class="sec" id="fuentes" aria-labelledby="t-fuentes">
+  <h2 id="t-fuentes">Fuentes</h2>
+  <p class="lead">Lo que está en gris sale de acá. Todas en inglés salvo SQAR Dance.</p>
+  <ol class="sources">
+    <li id="f1"><a href="https://en.wikipedia.org/wiki/Litefeet">Litefeet</a> <span>Wikipedia</span></li>
+    <li id="f2"><a href="https://noisey.vice.com/blog/litefeet-hann-kid-the-wiz-m-live-new-york-subway-dancers-showtime-music">La historia del sonido litefeet</a> <span>Noisey (Vice)</span></li>
+    <li id="f3"><a href="https://news.yahoo.com/moves-look-improvised-nycs-underground-092604661.html">The moves look improvised. But NYC's underground dance culture follows the rules</a> <span>Yahoo News</span></li>
+    <li id="f4"><a href="https://www.steezy.co/posts/learn-about-lite-feet-the-newest-evolution-in-hip-hop-dance">Learn About Lite Feet</a> <span>STEEZY</span></li>
+    <li id="f5"><a href="https://sqardance.com/index.php/litefeet-dance/que-es/">¿Qué es LiteFeet Dance?</a> <span>SQAR Dance</span></li>
+    <li id="f6"><a href="https://en.wikipedia.org/wiki/Chicken_Noodle_Soup_(Webstar_and_Young_B_song)">Chicken Noodle Soup (Webstar and Young B song)</a> <span>Wikipedia</span></li>
+    <li id="f7"><a href="https://en.wikipedia.org/wiki/Harlem_shake_(dance)">Harlem shake (dance)</a> <span>Wikipedia</span></li>
+    <li id="f8"><a href="https://asterixjournal.com/?p=12502">Showtime's Here: Litefeet's Lady Legends</a> <span>Asterix Journal</span></li>
+    <li id="f9"><a href="https://daily.redbullmusicacademy.com/2013/05/new-york-stories-emma-warren">Litefeet: New York's New Dance Step (2013)</a> <span>Red Bull Music Academy</span></li>
+    <li id="f10"><a href="https://en.wikipedia.org/wiki/Showtime_(busking)">Showtime (busking)</a> <span>Wikipedia</span></li>
+    <li id="f11"><a href="https://djbooth.net/features/webstar-presents-caught-in-the-web-in-stores-sept-26/">Webstar Presents: Caught in the Web</a> <span>DJBooth</span></li>
+    <li id="f12"><a href="https://sqardance.com/index.php/litefeet-dance/lista-de-pasos/">Lista de pasos de Lite Feet</a> <span>SQAR Dance</span></li>
+    <li id="f13"><a href="https://www.iuda.dance/p/litefeet-origin">Litefeet Certificate Program</a> <span>IUDA</span></li>
+  </ol>
+
+  <h3 style="margin-top:36px">Para ver</h3>
+  <ul class="watch">
+    <li><a href="https://www.youtube.com/results?search_query=litefeet+rev+up+tutorial">Rev Up: tutoriales en YouTube</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=litefeet+tone+wop+tutorial">Tone Wop: tutoriales en YouTube</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=litefeet+lock+in+tutorial">Lock In: tutoriales en YouTube</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=chrybaby+cozie+litefeet">Chrybaby Cozie bailando</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=litefeet+battle+harlem">Batallas de Litefeet en Harlem</a></li>
+  </ul>
+</section>
+
+<footer>
+  <p>Apuntes de SVN, escritos a partir de la clase 1 de Litefeet por Meet y ampliados con las fuentes de arriba. Si algo está mal anotado, se corrige acá.</p>
+</footer>
+</main>
+</div>
+
+<noscript><p style="max-width:40rem;margin:0 auto 40px;padding:0 16px">El contador, la autoevaluación y el plan de práctica necesitan JavaScript. El resto de los apuntes se lee igual.</p></noscript>
+
+<script>
+(() => {
+"use strict";
+
+/* =========================================================
+   Guardado local (puede no estar disponible: siempre con try)
+   ========================================================= */
+const KEY = "svn-litefeet-clase1";
+const store = {
+  read(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } },
+  write(d){ try { localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){} },
+  get(k, def){ const d = this.read(); return (k in d) ? d[k] : def; },
+  set(k, v){ const d = this.read(); d[k] = v; this.write(d); }
+};
+
+/* =========================================================
+   Índice: abrir en celular y marcar la sección actual
+   ========================================================= */
+const tocBtn = document.getElementById("tocBtn");
+const toc = document.getElementById("toc");
+tocBtn.addEventListener("click", () => {
+  const open = tocBtn.getAttribute("aria-expanded") === "true";
+  tocBtn.setAttribute("aria-expanded", String(!open));
+  toc.classList.toggle("is-open", !open);
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && toc.classList.contains("is-open")){
+    tocBtn.setAttribute("aria-expanded","false"); toc.classList.remove("is-open"); tocBtn.focus();
+  }
+});
+toc.addEventListener("click", e => {
+  if (e.target.closest("a") && window.innerWidth < 1000){
+    tocBtn.setAttribute("aria-expanded","false"); toc.classList.remove("is-open");
+  }
+});
+const links = [...toc.querySelectorAll("a")];
+if ("IntersectionObserver" in window){
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting){
+        links.forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + en.target.id ? "true" : "false"));
+      }
+    });
+  }, { rootMargin: "-35% 0px -60% 0px" });
+  document.querySelectorAll("main > section[id]").forEach(s => io.observe(s));
+}
+
+/* =========================================================
+   Modelo de la frase
+   ========================================================= */
+const LEN  = { revup:4, tw:2, libre:1 };
+const NAME = { revup:"Rev Up", tw:"Tone Wop", libre:"Paso libre", lock:"Lock In", empty:"vacío" };
+const TOTAL = 16;
+const PRESETS = {
+  clase: ["tw","tw","tw","tw","tw","tw"],
+  error: ["tw","libre","tw","libre","tw","tw","tw"]
+};
+
+function layout(blocks){
+  // devuelve los bloques con su tiempo de inicio (1 a 16) y si están mal
+  const out = [{ t:"revup", start:1, len:4, err:false }];
+  let pos = 5;
+  blocks.forEach(t => {
+    const len = LEN[t];
+    out.push({ t, start:pos, len, err: t === "tw" && pos % 2 === 0 });
+    pos += len;
+  });
+  return { items: out, used: pos - 1 };
+}
+
+function sequence(blocks){
+  // 4 tiempos de cuenta previa + 16 tiempos + Lock In
+  const { items } = layout(blocks);
+  const byAbs = {};
+  items.forEach((b, i) => { for (let k = 0; k < b.len; k++) byAbs[b.start + k] = { t:b.t, first:k === 0, idx:i, start:b.start, len:b.len }; });
+  const seq = [];
+  [5,6,7,8].forEach(n => seq.push({ kind:"countin", n }));
+  for (let abs = 1; abs <= TOTAL; abs++){
+    const b = byAbs[abs] || { t:"empty", first:true };
+    seq.push({ kind:"count", abs, n: ((abs - 1) % 8) + 1, t:b.t, first:b.first, start:b.start, len:b.len });
+  }
+  seq.push({ kind:"lock", abs:17, n:1, t:"lock", first:true });
+  return seq;
+}
+
+/* =========================================================
+   Sonido: palmas sintetizadas, sin archivos
+   ========================================================= */
+const Player = {
+  ctx:null, bpm:95, loop:false, playing:false, source:null,
+  seq:[], i:0, next:0, timer:null, raf:null, queue:[], listeners:[],
+  on(fn){ this.listeners.push(fn); },
+  emit(ev){ this.listeners.forEach(fn => fn(ev)); },
+  init(){
+    if (!this.ctx){
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      this.ctx = new AC();
+      this.out = this.ctx.createGain(); this.out.gain.value = 0.9; this.out.connect(this.ctx.destination);
+      const len = this.ctx.sampleRate;
+      this.noise = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+      const d = this.noise.getChannelData(0);
+      for (let k = 0; k < len; k++) d[k] = Math.random() * 2 - 1;
+    }
+    if (this.ctx.state === "suspended") this.ctx.resume();
+    return true;
+  },
+  clap(time, level){
+    const c = this.ctx;
+    const bp = c.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1300; bp.Q.value = 0.9;
+    const hp = c.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 500;
+    bp.connect(hp); hp.connect(this.out);
+    [0, 0.011, 0.022].forEach((off, k) => {
+      const s = c.createBufferSource(); s.buffer = this.noise;
+      const g = c.createGain();
+      const t = time + off, dec = k === 2 ? 0.16 : 0.03;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(level, t + 0.002);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dec);
+      s.connect(g); g.connect(bp);
+      s.start(t, Math.random() * 0.5, dec + 0.02);
+    });
+  },
+  thump(time, level, from, to, dur){
+    const c = this.ctx, o = c.createOscillator(), g = c.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(from, time); o.frequency.exponentialRampToValueAtTime(to, time + dur);
+    g.gain.setValueAtTime(level, time); g.gain.exponentialRampToValueAtTime(0.0001, time + dur + 0.08);
+    o.connect(g); g.connect(this.out); o.start(time); o.stop(time + dur + 0.1);
+  },
+  tick(time){
+    const c = this.ctx, o = c.createOscillator(), g = c.createGain();
+    o.type = "triangle"; o.frequency.value = 1650;
+    g.gain.setValueAtTime(0.35, time); g.gain.exponentialRampToValueAtTime(0.0001, time + 0.05);
+    o.connect(g); g.connect(this.out); o.start(time); o.stop(time + 0.06);
+  },
+  sound(step, time){
+    if (step.kind === "countin"){ this.tick(time); return; }
+    if (step.kind === "lock"){ this.clap(time, 1); this.thump(time, 1, 150, 42, 0.22); return; }
+    const accent = step.n === 1;
+    this.clap(time, accent ? 0.95 : (step.t === "empty" ? 0.25 : 0.6));
+    if (accent) this.thump(time, 0.55, 110, 55, 0.08);
+  },
+  start(seq, source){
+    if (!this.init()) return false;
+    this.stop();
+    this.seq = seq; this.i = 0; this.source = source; this.playing = true; this.queue = [];
+    this.next = this.ctx.currentTime + 0.12;
+    this.emit({ type:"start", source });
+    this.timer = setInterval(() => this.schedule(), 25);
+    this.schedule();
+    this.raf = requestAnimationFrame(() => this.draw());
+    return true;
+  },
+  schedule(){
+    const spb = 60 / this.bpm;
+    while (this.playing && this.next < this.ctx.currentTime + 0.12){
+      if (this.i >= this.seq.length){
+        if (this.loop){ this.i = 4; } // repite sin volver a contar
+        else { this.queue.push({ time:this.next, end:true }); clearInterval(this.timer); this.timer = null; return; }
+      }
+      const step = this.seq[this.i];
+      this.sound(step, this.next);
+      this.queue.push({ time:this.next, step });
+      this.next += spb; this.i++;
+    }
+  },
+  draw(){
+    if (!this.playing) return;
+    const now = this.ctx.currentTime;
+    while (this.queue.length && this.queue[0].time <= now){
+      const q = this.queue.shift();
+      if (q.end){ this.stop(); return; }
+      this.emit({ type:"step", source:this.source, step:q.step });
+    }
+    this.raf = requestAnimationFrame(() => this.draw());
+  },
+  stop(){
+    const was = this.playing;
+    this.playing = false;
+    clearInterval(this.timer); this.timer = null;
+    cancelAnimationFrame(this.raf);
+    this.queue = [];
+    if (was) this.emit({ type:"end", source:this.source });
+  }
+};
+
+/* =========================================================
+   Portada: las 8 letras se prenden con cada tiempo
+   ========================================================= */
+const cells = [...document.querySelectorAll(".word__cell")];
+const heroBtn = document.getElementById("heroPlay");
+const heroNow = document.getElementById("heroNow");
+const heroIdle = heroNow.textContent;
+
+function clearHero(){ cells.forEach(c => { c.classList.remove("is-on","is-pre"); c.removeAttribute("data-t"); }); }
+
+function setBtn(btn, on, labelOn, labelOff){
+  btn.setAttribute("aria-pressed", String(on));
+  btn.querySelector("span").textContent = on ? labelOn : labelOff;
+  btn.querySelector("path").setAttribute("d", on ? "M3.5 3h3.2v10H3.5zM9.3 3h3.2v10H9.3z" : "M4 2.5v11l9-5.5z");
+}
+
+Player.on(ev => {
+  if (ev.type === "start"){
+    setBtn(heroBtn, ev.source === "hero", "Parar", "Escuchar una frase");
+    setBtn(builderBtn, ev.source === "builder", "Parar", "Escuchar la frase");
+  }
+  if (ev.type === "end"){
+    clearHero(); clearBuilderNow();
+    setBtn(heroBtn, false, "Parar", "Escuchar una frase");
+    setBtn(builderBtn, false, "Parar", "Escuchar la frase");
+    heroNow.textContent = heroIdle;
+  }
+  if (ev.type === "step"){
+    const s = ev.step;
+    clearHero();
+    if (s.kind === "countin"){
+      cells[s.n - 1].classList.add("is-pre");
+      heroNow.innerHTML = "Preparados: <b>" + s.n + "</b>";
+    } else {
+      const c = cells[s.n - 1];
+      c.classList.add("is-on"); c.setAttribute("data-t", s.t);
+      const eight = s.kind === "lock" ? "cierre" : (s.abs <= 8 ? "primer ocho" : "segundo ocho");
+      heroNow.innerHTML = "<b>" + NAME[s.t] + "</b> en el " + s.n + ", " + eight;
+    }
+    if (ev.source === "builder") markBuilderNow(s);
+  }
+});
+
+heroBtn.addEventListener("click", () => {
+  if (Player.playing && Player.source === "hero"){ Player.stop(); return; }
+  Player.start(sequence(PRESETS.clase), "hero");
+});
+
+/* =========================================================
+   Constructor de la frase
+   ========================================================= */
+let blocks = store.get("frase", PRESETS.clase.slice());
+const rows = [...document.querySelectorAll(".eight__grid")];
+const usedEl = document.getElementById("used");
+const statusEl = document.getElementById("status");
+const builderBtn = document.getElementById("builderPlay");
+const lockCnt = document.querySelector('.lockrow .cnt');
+const lockSeg = document.querySelector('.lockrow .seg');
+
+function render(){
+  const { items, used } = layout(blocks);
+  rows.forEach((row, r) => {
+    row.innerHTML = "";
+    for (let k = 1; k <= 8; k++){
+      const n = document.createElement("span");
+      n.className = "cnt"; n.textContent = k; n.style.gridColumn = String(k);
+      n.dataset.abs = String(r * 8 + k);
+      row.appendChild(n);
+    }
+    const rStart = r * 8 + 1, rEnd = r * 8 + 8;
+    let filled = new Set();
+    items.forEach(b => {
+      const bEnd = b.start + b.len - 1;
+      const s = Math.max(b.start, rStart), e = Math.min(bEnd, rEnd);
+      if (s > e) return;
+      for (let a = s; a <= e; a++) filled.add(a);
+      const seg = document.createElement("span");
+      seg.className = "seg seg--" + (b.err ? "err" : b.t);
+      seg.style.gridColumn = (s - rStart + 1) + " / span " + (e - s + 1);
+      seg.dataset.start = String(b.start);
+      const cont = s !== b.start;
+      const short = b.t === "libre" ? "libre" : NAME[b.t];
+      seg.textContent = cont ? "…" : short;
+      seg.title = NAME[b.t] + ": tiempos " + b.start + " a " + bEnd;
+      row.appendChild(seg);
+    });
+    for (let a = rStart; a <= rEnd; a++){
+      if (filled.has(a)) continue;
+      const seg = document.createElement("span");
+      seg.className = "seg seg--empty";
+      seg.style.gridColumn = String(a - rStart + 1);
+      seg.setAttribute("aria-hidden","true");
+      row.appendChild(seg);
+    }
+  });
+
+  usedEl.textContent = used + " de 16 tiempos";
+  const left = TOTAL - used;
+  const errs = items.filter(b => b.err);
+  let html = "";
+  statusEl.className = "status";
+  if (errs.length){
+    statusEl.classList.add("is-err");
+    const ns = errs.map(b => ((b.start - 1) % 8) + 1);
+    const list = ns.length === 1 ? "el " + ns[0] : ns.slice(0, -1).join(", ") + " y " + ns[ns.length - 1];
+    html += "<p><strong>" + (ns.length === 1 ? "Un Tone Wop entra" : ns.length + " Tone Wops entran") + " en tiempo par</strong> (" + list + "). Tiene que entrar en impar: sacá o sumá un paso libre antes para correrlo.</p>";
+  }
+  if (left > 0){
+    html += "<p>Te " + (left === 1 ? "falta 1 tiempo" : "faltan " + left + " tiempos") + " para llegar al Lock In.</p>";
+  } else if (!errs.length){
+    statusEl.classList.add("is-ok");
+    html += "<p><strong>Frase completa.</strong> Rev Up del 1 al 4, combos hasta el 8 del segundo ocho, y el Lock In entra en el 1.</p>";
+  }
+  statusEl.innerHTML = html;
+
+  document.querySelector('[data-add="tw"]').disabled = left < 2;
+  document.querySelector('[data-add="libre"]').disabled = left < 1;
+  document.getElementById("undo").disabled = blocks.length === 0;
+  document.getElementById("clear").disabled = blocks.length === 0;
+  store.set("frase", blocks);
+}
+
+function clearBuilderNow(){
+  document.querySelectorAll("#builder .is-now").forEach(el => el.classList.remove("is-now"));
+}
+function markBuilderNow(s){
+  clearBuilderNow();
+  if (s.kind === "countin") return;
+  if (s.kind === "lock"){ lockCnt.classList.add("is-now"); lockSeg.classList.add("is-now"); return; }
+  const c = document.querySelector('#builder .cnt[data-abs="' + s.abs + '"]');
+  if (c) c.classList.add("is-now");
+  if (s.start){
+    document.querySelectorAll('#builder .seg[data-start="' + s.start + '"]').forEach(el => {
+      // ilumina sólo el tramo del ocho donde está sonando
+      const row = el.parentElement.dataset.row;
+      if (String(Math.floor((s.abs - 1) / 8)) === row) el.classList.add("is-now");
+    });
+  }
+}
+
+document.querySelectorAll("[data-add]").forEach(b => b.addEventListener("click", () => {
+  const t = b.dataset.add;
+  const { used } = layout(blocks);
+  if (TOTAL - used >= LEN[t]){ blocks.push(t); render(); }
+}));
+document.getElementById("undo").addEventListener("click", () => { blocks.pop(); render(); });
+document.getElementById("clear").addEventListener("click", () => { blocks = []; render(); });
+document.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => {
+  blocks = PRESETS[b.dataset.preset].slice(); render();
+}));
+
+builderBtn.addEventListener("click", () => {
+  if (Player.playing && Player.source === "builder"){ Player.stop(); return; }
+  Player.start(sequence(blocks), "builder");
+});
+
+/* velocidad */
+const bpm = document.getElementById("bpm");
+const bpmOut = document.getElementById("bpmOut");
+const presets = [...document.querySelectorAll(".preset")];
+function setBpm(v){
+  v = Math.max(60, Math.min(120, Number(v) || 95));
+  Player.bpm = v; bpm.value = v; bpmOut.textContent = v + " BPM";
+  presets.forEach(p => p.setAttribute("aria-pressed", String(Number(p.dataset.bpm) === v)));
+  store.set("bpm", v);
+}
+bpm.addEventListener("input", () => setBpm(bpm.value));
+presets.forEach(p => p.addEventListener("click", () => setBpm(p.dataset.bpm)));
+document.getElementById("loop").addEventListener("change", e => { Player.loop = e.target.checked; });
+setBpm(store.get("bpm", 95));
+render();
+
+/* =========================================================
+   Autoevaluación
+   ========================================================= */
+const QUIZ = [
+  { q:"¿Cuántos tiempos dura el Rev Up?",
+    o:["Depende de cuántas pisadas hagas","2 tiempos","4 tiempos","8 tiempos"], a:2,
+    w:"Siempre 4, del 1 al 4. Podés meter más o menos pisadas, pero la duración no cambia." },
+  { q:"¿En qué tiempo entra un Tone Wop?",
+    o:["En cualquiera","En un impar, y sale en un par","En un par, y sale en un impar","Siempre en el 1"], a:1,
+    w:"Dura 2 tiempos y entra en impar: 1‑2, 3‑4, 5‑6 o 7‑8." },
+  { q:"¿Hacia dónde va cada paso?",
+    o:["Rev Up al costado, Tone Wop hacia atrás","Rev Up hacia atrás, Tone Wop al costado","Los dos hacia adelante","Los dos en el lugar"], a:1,
+    w:"El Rev Up va hacia atrás; el Tone Wop, al costado." },
+  { q:"¿Qué se sumó cuando el baile pasó a llamarse Litefeet?",
+    o:["El Tone Wop y la Aunt Jackie","El Harlem Shake y el Bad One","Un Rev Up al principio y un Lock In al final","La música"], a:2,
+    w:"El Rev Up al principio y el Lock In al final: le dieron orden y estructura a lo que ya se bailaba." },
+  { q:"¿Cuáles eran los tres pasos sociales del Get Lite?",
+    o:["Rev Up, Lock In y Bad One","Tone Wop, Chicken Noodle Soup y Aunt Jackie","Harlem Shake, Tone Wop y Rev Up","Chicken Noodle Soup, Lock In y John O Clap"], a:1,
+    w:"Tone Wop, Chicken Noodle Soup y Aunt Jackie: con esos tres AG animaba los entretiempos de básquet." },
+  { q:"Después del Rev Up, ¿cuántos tiempos quedan para combos antes del Lock In?",
+    o:["4","8","12","16"], a:2,
+    w:"Los 4 que quedan del primer ocho más los 8 del segundo: 12." },
+  { q:"Rev Up y después tres Tone Wops seguidos. ¿Dónde termina el tercero?",
+    o:["En el 8 del primer ocho","En el 1 del segundo ocho","En el 2 del segundo ocho","En el 6 del primer ocho"], a:2,
+    w:"Rev Up 1‑4, Tone Wops en 5‑6 y 7‑8, y el tercero en 1‑2 del segundo ocho." },
+  { q:"Sin música, ¿qué marcaba el ritmo?",
+    o:["Un bombo","El aplauso","El beatbox","Las pisadas"], a:1,
+    w:"El aplauso. Primero se bailaba y después llegaba la música." },
+  { q:"En un freestyle, ¿qué le dice el Lock In al resto?",
+    o:["Que empieza tu turno","Que terminó tu parte","Que viene un cambio de música","Que entra tu compañero al mismo tiempo"], a:1,
+    w:"El Rev Up avisa que arrancás y el Lock In, que terminaste." }
+];
+const quizEl = document.getElementById("quiz");
+let qOrder = [], qPos = 0, qRes = [];
+
+function shuffle(arr){ const a = arr.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function quizStart(mix){
+  qOrder = mix ? shuffle(QUIZ.map((_, i) => i)) : QUIZ.map((_, i) => i);
+  qPos = 0; qRes = [];
+  quizQuestion(mix, false);
+}
+function dots(){
+  return '<ol class="qdots" aria-hidden="true">' + qOrder.map((_, i) =>
+    '<li class="' + (i < qRes.length ? (qRes[i] ? "is-ok" : "is-no") : (i === qPos ? "is-cur" : "")) + '"></li>').join("") + '</ol>';
+}
+function quizQuestion(mix, focus){
+  const item = QUIZ[qOrder[qPos]];
+  const order = mix ? shuffle(item.o.map((_, k) => k)) : item.o.map((_, k) => k);
+  quizEl.innerHTML =
+    '<div class="quiz__top"><span class="quiz__num">Pregunta ' + (qPos + 1) + ' de ' + QUIZ.length + '</span>' + dots() + '</div>' +
+    '<fieldset><legend id="qLegend" tabindex="-1">' + item.q + '</legend><div class="opts"></div>' +
+    '<p class="why" hidden></p></fieldset>';
+  const opts = quizEl.querySelector(".opts");
+  order.forEach(k => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "opt"; b.textContent = item.o[k]; b.dataset.k = String(k);
+    b.addEventListener("click", () => quizAnswer(k, item, mix));
+    opts.appendChild(b);
+  });
+  if (focus) quizEl.querySelector("#qLegend").focus({ preventScroll:true });
+}
+function quizAnswer(k, item, mix){
+  if (qRes.length > qPos) return;
+  const ok = k === item.a;
+  qRes.push(ok);
+  quizEl.querySelectorAll(".opt").forEach(b => {
+    const bk = Number(b.dataset.k);
+    b.disabled = true;
+    if (bk === item.a) b.classList.add("is-right");
+    else if (bk === k) b.classList.add("is-wrong");
+  });
+  quizEl.querySelector(".qdots").outerHTML = dots();
+  const why = quizEl.querySelector(".why");
+  why.innerHTML = "<strong>" + (ok ? "Bien." : "No.") + "</strong> " + item.w;
+  why.hidden = false;
+  const last = qPos === QUIZ.length - 1;
+  const next = document.createElement("button");
+  next.type = "button"; next.className = "btn quiz__next";
+  next.textContent = last ? "Ver cómo te fue" : "Siguiente pregunta";
+  next.addEventListener("click", () => { qPos++; last ? quizEnd() : quizQuestion(mix, true); });
+  quizEl.querySelector("fieldset").appendChild(next);
+  next.focus({ preventScroll:true });
+}
+function quizEnd(){
+  const right = qRes.filter(Boolean).length;
+  const msg = right === QUIZ.length ? "Todo bien. Volvé a hacerla en unos días para que no se te vaya."
+    : right >= 7 ? "Muy bien. Mirá las que fallaste y volvé a empezar."
+    : "Volvé a leer los pasos y la frase, y probá de nuevo.";
+  const fails = qOrder.map((qi, i) => qRes[i] ? null : QUIZ[qi]).filter(Boolean);
+  quizEl.innerHTML =
+    '<div class="quiz__top"><span class="quiz__num">Resultado</span>' + dots() + '</div>' +
+    '<div class="quiz__end"><h3 tabindex="-1" id="qEnd">' + right + ' de ' + QUIZ.length + ' bien</h3><p>' + msg + '</p>' +
+    (fails.length ? '<ul>' + fails.map(f => '<li><strong>' + f.q + '</strong>' + f.w + '</li>').join("") + '</ul>' : '') +
+    '<button class="btn" type="button" id="quizReset">Volver a empezar</button></div>';
+  quizEl.querySelector("#quizReset").addEventListener("click", () => quizStart(true));
+  quizEl.querySelector("#qEnd").focus({ preventScroll:true });
+  store.set("quiz", { fecha: new Date().toISOString().slice(0,10), bien: right });
+}
+quizStart(false);
+
+/* =========================================================
+   Plan de práctica y repasos
+   ========================================================= */
+const drills = [...document.querySelectorAll("#drills input")];
+const done = store.get("drills", {});
+function updateProgress(){
+  const n = drills.filter(d => d.checked).length;
+  document.getElementById("progBar").style.width = (n / drills.length * 100) + "%";
+  document.getElementById("progTxt").textContent = n + " de " + drills.length;
+}
+drills.forEach(d => {
+  d.checked = !!done[d.dataset.k];
+  d.addEventListener("change", () => { done[d.dataset.k] = d.checked; store.set("drills", done); updateProgress(); });
+});
+updateProgress();
+
+let first = store.get("primeraVez", null);
+if (!first){ first = new Date().toISOString().slice(0,10); store.set("primeraVez", first); }
+const base = new Date(first + "T12:00:00");
+const wd = new Intl.DateTimeFormat("es-AR", { weekday:"long" });
+const fmt = { format: d => wd.format(d) + " " + d.getDate() + "/" + (d.getMonth() + 1) };
+const revDone = store.get("repasos", {});
+const revEl = document.getElementById("reviews");
+[[1,"Al día siguiente"],[3,"A los 3 días"],[7,"A la semana"]].forEach(([days, label], i) => {
+  const d = new Date(base); d.setDate(d.getDate() + days);
+  const li = document.createElement("li");
+  const id = "rev" + i;
+  li.innerHTML = '<label for="' + id + '"><input type="checkbox" id="' + id + '"> ' + label + ': ' + fmt.format(d) + '</label>';
+  const cb = li.querySelector("input");
+  cb.checked = !!revDone[id];
+  cb.addEventListener("change", () => { revDone[id] = cb.checked; store.set("repasos", revDone); });
+  revEl.appendChild(li);
+});
+})();
+</script>
+</body>
+</html>
